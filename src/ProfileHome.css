@@ -1,0 +1,227 @@
+/* ===== Global Styles ===== */
+.profile-home-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e8f0ff, #ffffff);
+  color: #1e293b;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #081c54, #1e40af);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.sidebar-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.app-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== Navigation ===== */
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ===== Main Section ===== */
+.main-section {
+  flex: 1;
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.main-header h1 {
+  font-size: 32px;
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+.main-header p {
+  color: #475569;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+/* ===== Create Chat Button ===== */
+.create-chat-btn {
+  background: linear-gradient(90deg, #09235b, #1d4ed8);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.create-chat-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ===== Info Cards Section ===== */
+.info-cards {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.info-card {
+  background: #f8fafc;
+  border: 1px solid #082d5d;
+  border-radius: 12px;
+  padding: 20px;
+  width: 260px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+}
+
+.info-card h3 {
+  font-size: 18px;
+  color: #0a1f59;
+  margin-bottom: 10px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 900px) {
+  .profile-home-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    height: 70px;
+    padding: 10px;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .main-section {
+    padding: 30px 20px;
+    align-items: center;
+  }
+
+  .info-cards {
+    justify-content: center;
+  }
+}
+
+.profile-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #043464;
+  padding: 20px;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.menu-items {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-items li {
+  padding: 10px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-items li:hover {
+  color: #0078ff;
+}
+
+/* Main Content */
+.content-area {
+  flex: 1;
+  padding: 40px;
+  background: #2a066e;
+}
+
+.welcome-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.create-chat-btn {
+  padding: 12px 20px;
+  background: #042f60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.create-chat-btn:hover {
+  background: #005fcc;
+}

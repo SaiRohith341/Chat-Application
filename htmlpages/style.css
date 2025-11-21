@@ -1,0 +1,112 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    display: flex;
+    justify-content: space-between;
+    border: 10px solid black;
+    position: relative;
+}
+.navbar{
+    width: 300px;
+    height: 100vh;
+    border: 1px solid black;
+    padding: 15px;
+    background-color: purple;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.navbar-hover{
+     width: 300px;
+    height: 100vh;
+    border: 1px solid black;
+    padding: 15px;
+    background-color: purple;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation-name: navhide;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-direction: reverse;
+     /* transition: all 5s linear; */
+}
+@keyframes navhide{
+ 0%{
+        translate: 0;
+        /* transition: all 3s; */
+ } 
+ 50%{
+        translate: -1000px;
+        transition: all 1s linear;
+ }  
+ 100%{
+        translate: 0;
+        /* transition: all 3s; */
+ }
+}
+.navbars1{
+    cursor: pointer;
+    width: 30px;
+    aspect-ratio: 1;
+}
+.innerdiv{
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    gap: 15px;
+    
+}
+.nav1 , .nav2, .nav3, .nav4{
+    display: flex;
+    border: 1px solid white;
+    align-items: center;
+}
+:is(.nav1,.nav2,.nav3,.nav4) .logo{
+    width: 30px;
+    aspect-ratio: 1;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+:is(.nav1,.nav2,.nav3,.nav4) a{
+    text-decoration: none;
+    color: white ;
+    margin-left: 10px;
+}
+
+button{
+    width: 100px;
+    height: 30px;
+    border-radius: 10px;
+    background-color: blueviolet;
+    color: white;
+    border: none;
+    outline: none;
+    margin: 40px;
+    font-weight: bold;
+}
+.newDiv{
+    width: 80vw;
+    height: 80vh;
+    border: 5px solid black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ctnr2{
+      display: flex;
+    justify-content: space-between;
+    border: 10px solid black;
+    position: relative;
+}

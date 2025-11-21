@@ -1,0 +1,170 @@
+/* 🌐 Global Layout */
+.teams-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e8f1fc, #ffffff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: filter 0.3s ease;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* Blur background when popup is open */
+.blurred {
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ===== Header Section ===== */
+.teams-header {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  z-index: 10;
+}
+
+.app-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #123a7a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== Create Profile Button ===== */
+.create-btn {
+  background: linear-gradient(90deg, #223b6b, #1e88e5);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 14px rgba(0, 123, 255, 0.3);
+}
+
+.create-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 123, 255, 0.4);
+}
+
+/* ===== Main Content Section ===== */
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 40px;
+  width: 100%;
+}
+
+.intro-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 60px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  max-width: 1100px;
+  width: 90%;
+  gap: 50px;
+  transition: transform 0.3s ease;
+}
+
+.intro-section:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== Logo Styling ===== */
+.chat-logo {
+  width: 260px;
+  height: auto;
+  border-radius: 25px;
+  box-shadow: 0 6px 20px rgba(17, 3, 96, 0.2);
+}
+
+/* ===== Text Content ===== */
+.intro-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #1b054c;
+  text-align: left;
+}
+
+.tagline {
+  font-size: 24px;
+  color: #82b1ff;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.description {
+  font-size: 18px;
+  color: #0d0760;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 550px;
+}
+
+/* ===== Explore Button ===== */
+.explore-btn {
+  background: #1565c0;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+  background: #0d47a1;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(13, 71, 161, 0.4);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 950px) {
+  .intro-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .intro-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .chat-logo {
+    width: 180px;
+    margin-bottom: 20px;
+  }
+
+  .description {
+    max-width: 90%;
+  }
+
+  .teams-header {
+    padding: 20px 30px;
+  }
+
+  .create-btn {
+    padding: 10px 20px;
+  }
+}

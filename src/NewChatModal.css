@@ -1,0 +1,225 @@
+/* ===== Overlay ===== */
+.chatmodal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+}
+
+/* ===== Modal Box ===== */
+.chatmodal {
+  width: 480px;
+  max-width: 90%;
+  background: rgba(189, 81, 81, 0.25);
+  backdrop-filter: blur(14px);
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(36, 35, 35, 0.25);
+  animation: popupFade 0.25s ease-out;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Animation */
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Modal Title ===== */
+.modal-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #102542;
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Choose Section ===== */
+.choose-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.type-btn {
+  background: linear-gradient(90deg, #31475e, #3838b6);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  text-align: center;
+}
+
+.type-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* ===== Search Input ===== */
+.search-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd2e0;
+  margin-bottom: 15px;
+  background: rgba(13, 4, 80, 0.416);
+  outline: none;
+  font-size: 15px;
+}
+
+.search-input:focus {
+  border-color: #37619e;
+}
+
+/* ===== Contact List ===== */
+.contact-list {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-left: auto;
+  text-align: left;
+}
+
+.contact-item {
+  background: rgba(79, 102, 149, 0.55);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.25s ease;
+  margin-left: 0%;
+  text-align: left;
+}
+
+.contact-item:hover {
+  background: rgba(94, 110, 184, 0.718);
+}
+
+.contact-item.selected {
+  border: 0px solid #4e64a3;
+  background: rgba(56, 155, 182, 0.25);
+  align-items: flex-start;
+}
+
+/* ===== Group Section ===== */
+.group-container label {
+  font-weight: 600;
+  color: white;
+  margin-bottom: 5px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.group-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0px solid #cbd2e0;
+  margin-bottom: 15px;
+  background: rgba(101, 113, 141, 0.6);
+  outline: none;
+  font-size: 15px;
+}
+
+.group-input:focus {
+  border-color: #19025b;
+}
+
+.group-list {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-bottom: 15px;
+}
+
+/* ===== PERFECT LEFT-ALIGNED CHECKBOX + TEXT ===== */
+.group-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0px !important;
+  line-height: 1 !important;
+
+  padding: 8px 5px;
+  background: rgba(93, 107, 146, 0.45);
+  margin-bottom: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 0px solid transparent;
+}
+
+.group-item:hover {
+  background: rgba(3, 4, 89, 0.15);
+}
+
+/* Checkbox — no spacing at all */
+.group-item input[type="checkbox"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-right: 2px !important; /* adjust to 0 if you want checkbox touching text */
+  transform: scale(1.15);
+  cursor: pointer;
+}
+
+/* ===== Modal Actions ===== */
+.modal-actions {
+  display: flex;
+  justify-content: left;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.save-btn {
+  background: #043164;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.save-btn:hover {
+  background: #0d47a1;
+  transform: scale(1.03);
+}
+
+.save-btn:disabled {
+  background: #044279;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #7e0a65;
+  padding: 10px 15px;
+  color: white;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cancel-btn:hover {
+  background: #99478e1f;
+}
