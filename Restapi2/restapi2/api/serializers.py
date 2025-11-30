@@ -1,7 +1,3 @@
-from rest_framework import serializers
-from .models import School
+from rest_framework import serializers # type: ignore
 
-class SchoolSerializers(serializers.ModelSerializer):
-    class Meta:
-        model=School
-        fields="__all__"
+
