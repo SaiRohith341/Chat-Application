@@ -1,52 +1,49 @@
-from django.db import models # type: ignore
-from django.contrib.auth.models import User # type: ignore
-from django.db import models
-import uuid 
-
-# class Profiles(models.Model):
-#     User=models.OneToOneField(User,on_delete=models.CASCADE)
-#     name=models.CharField(max_length=50)
-#     email=models.CharField(max_length=50)
-    
+from django.db import models 
+from django.contrib.auth.models import User 
 
 
-
-
-    
-# class Books(models.Model):
-#     title = models.CharField(max_length = 100)
-#     desc = models.TextField(max_length = 300)
- 
-
-# class Author(models.Model):
-#     name = models.CharField(max_length = 100)
-#     desc = models.TextField(max_length = 300)
-#     Books = models.ManyToManyField(Books)
-    
-# def __str__(self):
-#     return self.name
-
-# Many to one
-# class Classroom(models.Model):
-#      classname=models.CharField(max_length=50)
-#      capacity=models.IntegerField()
-     
-# class Student(models.Model):
-#     Stuname=models.CharField(max_length=50)
-#     clsname=models.ForeignKey(Classroom,on_delete=models.CASCADE)    
-
-
-class Group(models.Model):
-        name=models.CharField(max_length=100)
-            
-def __str__(self):
-    return {self.name}
-
-class Customers(models.Model):
-        Unique_id=models.UUIDField(default=uuid.uuid4,unique=True,primary_key=True,editable=False)
-        name=models.CharField(max_length=100)
-        email=models.EmailField(max_length=50)
-        chatapp=models.ManyToManyField(Group)
+class UserProfile(models.Model):
+        user=models.OneToOneField(User,on_delete=models.CASCADE)
+        Username=models.CharField(max_length=100)
+        fname=models.CharField(max_length=100)
+        lname=models.CharField(max_length=100)
+        gender_choices = [
+    ('Male', 'Male'),
+    ('Female', 'Female'),
+    ('Other', 'Other'),]
+        gender=models.CharField(max_length=10,choices=gender_choices)
+        dob=models.DateField()
         
-def __str__(self):
-    return f'{self.email}'
+        def __str__(self):
+                return f"{self.fname}-{self.lname}"
+        
+class OnetoOneChat(models.Model):
+       user1=models.OneToOneField(UserProfile,on_delete=models.CASCADE,related_name="chat_user1")
+       user2=models.OneToOneField(UserProfile,on_delete=models.CASCADE,related_name="chat_user2")
+       created_at=models.DateTimeField(auto_now_add=True)
+       
+       def __str__(self):
+               return f"{self.user1} {self.user2}"
+
+class OnetoManyChat(models.Model):
+       owner=models.ForeignKey(UserProfile,on_delete=models.CASCADE,related_name="owner_chat")
+       member=models.ForeignKey(UserProfile,on_delete=models.CASCADE,related_name="joined_chat")
+       created_at=models.DateTimeField(auto_now_add=True)
+       
+class ChatRoom(models.Model):
+        name=models.CharField(max_length=100)
+        created_by=models.ForeignKey(UserProfile,on_delete=models.CASCADE)
+        created_at=models.DateTimeField(auto_now_add=True)
+
+class ChatRoomMembers(models.Model):
+        room=models.ForeignKey(ChatRoom,on_delete=models.CASCADE)
+        member=models.ForeignKey(UserProfile,on_delete=models.CASCADE)
+        joined_at=models.DateTimeField(auto_now_add=True)
+        
+        
+        
+
+        
+
+       
+        

@@ -1,37 +1,25 @@
 from django.contrib import admin # type: ignore
-from api.models import Group,Customers
+from api.models import UserProfile,OnetoOneChat,OnetoManyChat,ChatRoom,ChatRoomMembers
 
-# @admin.register(Profiles)
-# class SchoolAdmin(admin.ModelAdmin):
-# class_list=('name','email')
+@admin.register(UserProfile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display=("user","Username","fname","lname","dob")
     
-# @admin.register(Author)
-# class AuthorAdmin(admin.ModelAdmin):
-#     Author_List=('nam','desc')
+@admin.register(OnetoOneChat)
+class OnetoOneChatAdmin(admin.ModelAdmin):
+    list_display=("user1","user2","created_at")
 
-# @admin.register(Books)
-# class BookAdmin(admin.ModelAdmin):
-#     Book_list=('title','desc','authors')
+@admin.register(OnetoManyChat)
+class OnetoManyChatAdmin(admin.ModelAdmin):
+    list_display=("owner","member","created_at")
     
-@admin.register(Group)
-class ChatAdmin(admin.ModelAdmin):
-    Chat_list=('name')
+@admin.register(ChatRoom)
+class ChatRoomAdmin(admin.ModelAdmin):
+    list_display=("name","created_by","created_at")
     
-@admin.register(Customers)
-class CustomerAdmin(admin.ModelAdmin):
-    Chat_list=('Unique_id','name','email','chatapp')
+@admin.register(ChatRoomMembers)
+class ChatRoomMembersAdmin(admin.ModelAdmin):
+    list_display=("room","member","joined_at")
 
-# @admin.register(Student)
-# class StudentAdmin(admin.ModelAdmin):
-#     Student_list=('Stu','clsname')
-
-# @admin.register(Classroom)
-# class ClassroomAdmin(admin.ModelAdmin):
-#     Book_list=('classname','capacity')
-
-
-# @admin.register(Car)
-# class ClassroomAdmin(admin.ModelAdmin):
-#     Book_list=('Vehicle','Car Model')
 
 
